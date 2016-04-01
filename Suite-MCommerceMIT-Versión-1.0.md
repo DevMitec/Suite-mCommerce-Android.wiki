@@ -4,7 +4,7 @@
 
 ### ¿Cuál es el proposito de este documento?
 
-Esta guía contiene la información necesaria para que los clientes puedan integrar de manera exitosa la implementación de los servicios Suite _mCommcerce_ para dispositivos móviles **Android**.
+Esta guía contiene la información necesaria para que los clientes puedan integrar de manera exitosa la implementación de los servicios Suite _mCommcerceMIT_ para dispositivos móviles **Android**.
 
 ## Inicialización Controlador
 
@@ -45,7 +45,7 @@ Donde:
 * **currency**: es un enum que corresponde al tipo de moneda (MXN, USD)
 * **apiKey**: es la semilla para procesar el cobro proporcionada al comercio
 * **xmlM**: es la cadena única que se le proporciona al comercio.
-
+**(NOTA: Estos datos le serán proporcionados por MIT)**
 
 El delegado que responde a esta función es `didFinishPayProcess(BeanPaymentResponse beanPaymentResponse, SuiteError suiteError)`
 
@@ -86,6 +86,7 @@ Donde bean3DS tiene los siguientes atributos:
 * **currency**: es un enum que corresponde al tipo de moneda (MXN, USD)
 * **authKey**: es la llave para procesar la autenticación proporcionada al comercio
 * **reference**: es la referencia con la cual se autenticará.
+**(NOTA: Estos datos le serán proporcionados por MIT)**
 
 
 Ejecutará una vista donde se capturarán los datos del tarjetahabiente. 
@@ -128,6 +129,7 @@ Donde `beeanTokenization` tiene los siguientes atributos:
 * **operationType** es el número de operativa para realizar el cobro.
 * **token** es el token asociado a una tarjeta
 * **reference** es la referencia con la cual se realizará el cobro.
+**(NOTA: Estos datos le serán proporcionados por MIT)**
 
 Y donde bean3DS tiene los siguientes atributos:
 
@@ -140,6 +142,7 @@ Y donde bean3DS tiene los siguientes atributos:
 * **currency** es un enum que corresponde al tipo de moneda (MXN, USD)
 * **authKey** es la llave para procesar la autenticación proporcionada al comercio
 * **reference** es la referencia con la cual se autenticará.
+**(NOTA: Estos datos le serán proporcionados por MIT)**
 
 El delegado que responde a esta función es `didFinishTokenizeTransaction(BeanPaymentWithToken beanPaymentWithToken, SuiteError suiteError)`
 
@@ -166,6 +169,7 @@ En caso de que haya un error, el objeto `beanPaymentWithToken` vendrá nulo y el
 * **T009**	Token invalido
 * **T010**	Monto invalido
 * **T011**	Moneda invalida
+* **T012**	Parámetros inválidos
 
 ## Datos de prueba
 * Usuario: AJJJ0001
