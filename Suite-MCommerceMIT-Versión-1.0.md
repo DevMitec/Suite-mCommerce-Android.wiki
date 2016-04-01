@@ -13,10 +13,10 @@ Se inicializa el controlador mCommerce para llamar las funciones de la suite.
 `suiteController =  new suiteMCommerce(String company, Environment environment, Context context, SuiteControllerDelegate delegate);`
 
 Donde:
-* company es el ID de la compañía de CDP
-* environment es un enum correspondiente a un ambiente (DEV, QA, PROD)
-* context es el contexto de la actividad para implementación de funcionalidades.
-* delegate es la interfaz implementada en el contexto
+* **company** es el ID de la compañía de CDP
+* **environment** es un enum correspondiente a un ambiente (DEV, QA, PROD)
+* **context** es el contexto de la actividad para implementación de funcionalidades.
+* **delegate** es la interfaz implementada en el contexto
 * **(NOTA: Estos datos le serán proporcionados por MIT)**
 
 El activity o contexto que necesite alguno de los servicios deberá implementar la _interfaz_ `SuiteControllerDelegate`.
