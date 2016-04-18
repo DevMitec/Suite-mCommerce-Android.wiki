@@ -6,14 +6,24 @@
 
 Esta guía contiene la información necesaria para que los clientes puedan integrar de manera exitosa la implementación de los servicios Suite _mCommcerceMIT_ para dispositivos móviles **Android**.
 
+## Libreria
+
+Los servicios que proporciona suite mCommerce están contenidos en un archivo aar.
+
+Para la integración se deberá colocar el archivo suitemcommerce.arr en la carpeta app -> lib del proyecto.
+Posteriormente se deberán agregar las siguientes dependencias en el archivo build.gradle del proyecto:
+
+**compile(name:'suitemcommerce', ext:'aar')**
+**compile 'io.card:android-sdk:5.3.2' **
+
+
 ## Inicialización Controlador
 
 Se inicializa el controlador mCommerce para llamar las funciones de la suite. 
 
-`suiteController =  new suiteMCommerce(String company, Environment environment, Context context, SuiteControllerDelegate delegate);`
+`suiteController =  new suiteMCommerce(Environment environment, Context context, SuiteControllerDelegate delegate);`
 
 Donde:
-* **company** es el ID de la compañía de CDP
 * **environment** es un enum correspondiente a un ambiente (DEV, QA, PROD)
 * **context** es el contexto de la actividad para implementación de funcionalidades.
 * **delegate** es la interfaz implementada en el contexto
@@ -36,10 +46,11 @@ El cobro se hace mediante WebPay el cual facilita la integración al portal del 
 
 Para invocar el servicio de cobro
 
-`suiteController.sndPay(String amount, String reference, PaymentType paymentType, Currency currency, String apiKey, String xmlM); `
+`suiteController.sndPay(String company, String amount, String reference, PaymentType paymentType, Currency currency, String apiKey, String xmlM); `
 
 Donde:
 
+* **company**: es el ID de la compañía de CDP.
 * **amount**: es el monto de la transacción.
 * **reference**: la referencia para el cobro.
 * **paymentType**: es un enum que corresponderá la modalidad de pago (contado, 3msi, 6 msi)
@@ -77,7 +88,22 @@ Para invocar el servicio de autenticación
 
 `suiteController.authenticate(BeeanTokenization beanTokenization, Bean3DS bean3DS); `
 
-Donde bean3DS tiene los siguientes atributos:
+Donde `beeanTokenization` tiene los siguientes atributos:
+
+* **branch** es la sucursal de la empresa
+* **company** es el ID de la compañía de CDP
+* **country** es el código de pais
+* **user** es usuario de CDP.
+* **password** es la contraseña asociada al usuario CDP.
+* **merchant** es la afiliación
+* **currency** es un enum que corresponde al tipo de moneda (MXN, USD)
+* **operationType** es el número de operativa para realizar el cobro.
+* **token** es el token asociado a una tarjeta
+* **reference** es la referencia con la cual se realizará el cobro.
+* **amount** es el monto por el cual se realizará el cobro.
+
+
+Donde `bean3DS` tiene los siguientes atributos:
 
 * **branch**: es la sucursal de la empresa
 * **country**: es el código de pais
@@ -130,9 +156,10 @@ Donde `beeanTokenization` tiene los siguientes atributos:
 * **operationType** es el número de operativa para realizar el cobro.
 * **token** es el token asociado a una tarjeta
 * **reference** es la referencia con la cual se realizará el cobro.
+* **amount** es el monto por el cual se realizará el cobro.
 * **(NOTA: Estos datos le serán proporcionados por MIT)**
 
-Y donde bean3DS tiene los siguientes atributos:
+Y donde `bean3DS` tiene los siguientes atributos:
 
 * **branch** es la sucursal de la empresa
 * **company** es el ID de la compañía de CDP
@@ -172,9 +199,7 @@ En caso de que haya un error, el objeto `beanPaymentWithToken` vendrá nulo y el
 * **T011**	Moneda invalida
 * **T012**	Parámetros inválidos
 
-## Datos de prueba
-* Usuario: AJJJ0001
-* Contraseña: SUITEMCOMMERCEMIT
+
 
 ## Contacto Mesa de Ayuda MIT
 Para la atención de los requerimientos de soporte, contamos con mesa de ayuda con los siguientes números en ciudad de México para resolver dudas y orientación para explotar eficientemente los recursos de nuestra plataforma.
