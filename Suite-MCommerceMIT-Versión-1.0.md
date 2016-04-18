@@ -137,6 +137,9 @@ Caso contrario la descripción de porque no se realizó la autenticación vendr�
 * **A005**	Merchant invalido
 * **A006**	Moneda invalida
 * **A007**	Llave invalida
+* **A008**	Parámetros inválidos
+* **A009**	Compañía invalida
+* **A010**	Autenticación faillida
 
 ## Cobro con Token
 
