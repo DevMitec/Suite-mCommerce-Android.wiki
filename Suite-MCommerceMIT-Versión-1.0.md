@@ -14,7 +14,6 @@ Para la integración se deberá colocar el archivo suitemcommerce.arr en la carp
 Posteriormente se deberán agregar las siguientes dependencias en el archivo build.gradle del proyecto:
 
 **compile(name:'suitemcommerce', ext:'aar')**
-
 **compile 'io.card:android-sdk:5.3.2' **
 
 
