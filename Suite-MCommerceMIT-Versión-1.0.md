@@ -13,8 +13,8 @@ Los servicios que proporciona suite mCommerce están contenidos en un archivo aa
 Para la integración se deberá colocar el archivo suitemcommerce.arr en la carpeta app -> lib del proyecto.
 Posteriormente se deberán agregar las siguientes dependencias en el archivo build.gradle del proyecto:
 
-compile(name:'suitemcommerce', ext:'aar')
-compile 'io.card:android-sdk:5.3.2' 
+* compile(name:'suitemcommerce', ext:'aar')
+* compile 'io.card:android-sdk:5.3.2' 
 
 
 ## Inicialización Controlador
