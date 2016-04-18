@@ -14,6 +14,7 @@ Para la integración se deberá colocar el archivo suitemcommerce.arr en la carp
 Posteriormente se deberán agregar las siguientes dependencias en el archivo build.gradle del proyecto:
 
 **compile(name:'suitemcommerce', ext:'aar')**
+
 **compile 'io.card:android-sdk:5.3.2' **
 
 
@@ -27,7 +28,7 @@ Donde:
 * **environment** es un enum correspondiente a un ambiente (DEV, QA, PROD)
 * **context** es el contexto de la actividad para implementación de funcionalidades.
 * **delegate** es la interfaz implementada en el contexto
-* **(NOTA: Estos datos le serán proporcionados por MIT)**
+
 
 El activity o contexto que necesite alguno de los servicios deberá implementar la _interfaz_ `SuiteControllerDelegate`.
 
