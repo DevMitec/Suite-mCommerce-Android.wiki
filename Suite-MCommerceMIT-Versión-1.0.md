@@ -70,12 +70,14 @@ Formato de la cadena xmla y los datos que la componen:
          <date_hour> 2013-07-10T14:49:24-05:00<date_hour>
 
 
-### **Parametros XMLA**
+**Parametros XMLA
 
-**tpPago**
+* **tpPago**
 
 Establece el tipo de pago con el que se realizará el cargo, ya sea de contado ó meses. 
+
 _tpPago 			Forma de pago 			Tipo de afiliación _
+
 C 			Pago de contado 		Afiliación de contado 
 3M 			Pago a 3 meses 		        Afiliación a 3 meses 
 6M 			Pago a 6 meses		        Afiliación a 6 meses
