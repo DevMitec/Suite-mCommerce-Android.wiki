@@ -76,7 +76,7 @@ Formato de la cadena xmla y los datos que la componen:
 
 Establece el tipo de pago con el que se realizará el cargo, ya sea de contado ó meses. 
 
- _tpPago Forma de pago Tipo de afiliación_
+ _tpPago---Forma de pago---Tipo de afiliación_
 * C -Pago de contado Afiliación de contado 
 * 3M Pago a 3 meses Afiliación a 3 meses 
 * 6M Pago a 6 meses Afiliación a 6 meses
@@ -86,12 +86,12 @@ Establece el tipo de pago con el que se realizará el cargo, ya sea de contado �
 
 Establece el Importe por el que se realizará la solicitud de cargo. El importe deberá enviarse sin comas (en caso de miles), con punto y 2 decimales. Ejemplos:
  
- _Valor Incorrecto------Descripción del Error-----------Valor Correcto_ 
-* 12,530.34-------------Comas en miles------------------12530.34 
-* 12.530,34-------------Formato Europeo-----------------12530.34 
-* 12,530.3476-----------Más de 2 decimales--------------12530.34 
-* 12 530.34-------------Espacios en importe-------------12530.34 
-* $-12530.34------------Signo negativo y de moneda------12530.34
+` _Valor Incorrecto      Descripción del Error           Valor Correcto_ `
+`* 12,530.34-------------Comas en miles------------------12530.34 `
+`* 12.530,34-------------Formato Europeo-----------------12530.34 `
+`* 12,530.3476-----------Más de 2 decimales--------------12530.34 `
+`* 12 530.34-------------Espacios en importe-------------12530.34 `
+`* $-12530.34------------Signo negativo y de moneda------12530.34`
 
 
 **urlResponse**
