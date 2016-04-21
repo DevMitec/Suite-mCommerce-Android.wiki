@@ -76,16 +76,63 @@ Formato de la cadena xmla y los datos que la componen:
 
 Establece el tipo de pago con el que se realizará el cargo, ya sea de contado ó meses. 
 
-_tpPago---------Forma de pago---------------Tipo de afiliación_
+ _tpPago---------Forma de pago---------------Tipo de afiliación_
 * C-------------Pago de contado-------------Afiliación de contado 
 * 3M------------Pago a 3 meses--------------Afiliación a 3 meses 
 * 6M------------Pago a 6 meses--------------Afiliación a 6 meses
 
 
+**amount**
 
-El delegado que responde a esta función es `didFinishPayProcess(BeanPaymentResponse beanPaymentResponse, SuiteError suiteError)`
+Establece el Importe por el que se realizará la solicitud de cargo. El importe deberá enviarse sin comas (en caso de miles), con punto y 2 decimales. Ejemplos:
+ 
+ _Valor Incorrecto------Descripción del Error-----------Valor Correcto_ 
+* 12,530.34-------------Comas en miles------------------12530.34 
+* 12.530,34-------------Formato Europeo-----------------12530.34 
+* 12,530.3476-----------Más de 2 decimales--------------12530.34 
+* 12 530.34-------------Espacios en importe-------------12530.34 
+* $-12530.34------------Signo negativo y de moneda------12530.34
 
-Donde en caso de que la transacción sea exitosa la información de cobro vendrá en el `beanPaymentResponse` y el objeto `suiteError` vendrá nulo. El bean tiene los siguientes atributos:
+
+**urlResponse**
+
+Está será por default **https://suitemcommerce.com**
+
+
+**referencia**
+
+Será la referencia por el motivo de cobro
+
+
+**moneda**
+
+Establece el tipo de moneda con el que se realizará el cargo, los valores que acepta CENTRO DE PAGOS son MXN y USD. 
+
+Los requisitos para el comercio son: 
+ _Moneda-----------------Requisitos_ 
+* MXN-------------------Afiliación Bancaria en Pesos Chequera en Pesos 
+* USD-------------------Afiliación Bancaria en Dólares Chequera en Dólares 
+
+La regulación mexicana sólo permite el cargo en dólares a clientes del comercio con tarjetas bancarias emitidas fuera de la República Mexicana.
+
+
+**date_hour**
+
+Fecha/Hora actual del servidor del comercio en formato ISO8601. 
+Ejemplo: 
+2013-07-10T14:49:24-05:00
+
+**Respuesta**
+
+El delegado que responde a esta función es `didFinishPayProcess(String response, SuiteError suiteError)`
+
+Donde en caso de que la transacción sea exitosa la información de cobro vendrá en el parámetro response y el objeto suiteError vendrá nulo.
+
+> **La respuesta tendrá que ser descifrada con la llave que se encripta el xml.**
+
+
+El bean tiene los siguientes atributos:
+
 
 * **Reference**: Referencia del cobro
 * **Response**: Aprobada/denegada/error
