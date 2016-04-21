@@ -33,7 +33,6 @@ El activity o contexto que necesite alguno de los servicios deberá implementar 
 
 En caso de que alguno de estos parámetros estén incorrectos, se regresará un error:
 
-* **C001**	Compañía invalida
 * **C002**	Ambiente invalido
 * **C003**	Contexto invalido
 * **S001**	Error de conexión
@@ -46,18 +45,42 @@ El cobro se hace mediante WebPay el cual facilita la integración al portal del 
 
 Para invocar el servicio de cobro
 
-`suiteController.sndPay(String company, String amount, String reference, PaymentType paymentType, Currency currency, String apiKey, String xmlM); `
+`suiteController.sndPay(String company, String xmlA, String xmlM); `
 
 Donde:
 
 * **company**: es el ID de la compañía de CDP.
-* **amount**: es el monto de la transacción.
-* **reference**: la referencia para el cobro.
-* **paymentType**: es un enum que corresponderá la modalidad de pago (contado, 3msi, 6 msi)
-* **currency**: es un enum que corresponde al tipo de moneda (MXN, USD)
-* **apiKey**: es la semilla para procesar el cobro proporcionada al comercio
+* **xmlA**: es la cadena proporcionada por el integrador
 * **xmlM**: es la cadena única que se le proporciona al comercio.
 * **(NOTA: Estos datos le serán proporcionados por MIT)**
+
+Para generar la cadena xmlA se debe seguir el siguiente procedimiento:
+
+1. Formar la cadena agregando los datos de la transacción al xml.
+2. Encriptar todo el xml a través del algoritmo AES, y con la “semilla” que será proporcionada por MIT, así la cadena será hexadecimal.
+
+Formato de la cadena xmla y los datos que la componen:
+
+<xml>
+         <tpPago>C</tpPago>
+         <amount>0.01</amount>
+         <urlResponse>https://suitemcommerce.com</urlResponse>
+         <referencia>NUM_FACTURA</referencia>
+         <moneda>MXN</moneda>
+         <date_hour> 2013-07-10T14:49:24-05:00<date_hour>
+
+
+### **Parametros XMLA**
+
+**tpPago**
+
+Establece el tipo de pago con el que se realizará el cargo, ya sea de contado ó meses. 
+_tpPago 			Forma de pago 			Tipo de afiliación _
+C 			Pago de contado 		Afiliación de contado 
+3M 			Pago a 3 meses 		        Afiliación a 3 meses 
+6M 			Pago a 6 meses		        Afiliación a 6 meses
+
+
 
 El delegado que responde a esta función es `didFinishPayProcess(BeanPaymentResponse beanPaymentResponse, SuiteError suiteError)`
 
