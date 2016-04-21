@@ -109,6 +109,7 @@ Será la referencia por el motivo de cobro
 Establece el tipo de moneda con el que se realizará el cargo, los valores que acepta CENTRO DE PAGOS son MXN y USD. 
 
 Los requisitos para el comercio son: 
+
  _Moneda-----------------Requisitos_ 
 * MXN-------------------Afiliación Bancaria en Pesos Chequera en Pesos 
 * USD-------------------Afiliación Bancaria en Dólares Chequera en Dólares 
@@ -143,15 +144,11 @@ El bean tiene los siguientes atributos:
 * **Amount**: Monto de la transacción
 * **Type**: Tipo de tarjeta
 
-En caso de que haya un error, el objeto beanPaymentResponse vendrá nulo y el objeto `suiteError` tendrá la información asociada al error.
+En caso de que haya un error, la respuesta vendrá nulo y el objeto `suiteError` tendrá la información asociada al error.
 
-* **P001**	Monto invalido
-* **P002**	Referencia invalida
-* **P003**	Forma de pago invalida
-* **P004**	Moneda invalida
-* **P005**	Payment error
-* **P006**	Apikey invalida
-* **P007**	XMLM invalido
+* **P001**	Compañía invalida
+* **P002**	XMLA invalido
+* **P003**	XMLM invalido
 
 ## Autenticación
 
