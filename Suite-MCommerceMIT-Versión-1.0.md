@@ -78,9 +78,9 @@ Establece el tipo de pago con el que se realizará el cargo, ya sea de contado �
 
 _tpPago 			Forma de pago 			Tipo de afiliación _
 
-C 			Pago de contado 		Afiliación de contado 
-3M 			Pago a 3 meses 		        Afiliación a 3 meses 
-6M 			Pago a 6 meses		        Afiliación a 6 meses
+* C 			Pago de contado 		Afiliación de contado 
+* 3M 			Pago a 3 meses 		        Afiliación a 3 meses 
+* 6M 			Pago a 6 meses		        Afiliación a 6 meses
 
 
 
