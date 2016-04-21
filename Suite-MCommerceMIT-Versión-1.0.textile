@@ -86,12 +86,12 @@ Establece el tipo de pago con el que se realizará el cargo, ya sea de contado �
 
 Establece el Importe por el que se realizará la solicitud de cargo. El importe deberá enviarse sin comas (en caso de miles), con punto y 2 decimales. Ejemplos:
  
-` _Valor Incorrecto      Descripción del Error           Valor Correcto_ `
-`* 12,530.34-------------Comas en miles------------------12530.34 `
-`* 12.530,34-------------Formato Europeo-----------------12530.34 `
-`* 12,530.3476-----------Más de 2 decimales--------------12530.34 `
-`* 12 530.34-------------Espacios en importe-------------12530.34 `
-`* $-12530.34------------Signo negativo y de moneda------12530.34`
+_Valor Incorrecto      Descripción del Error           Valor Correcto_
+* 12,530.34            Comas en miles                  12530.34 
+* 12.530,34            Formato Europeo                 12530.34 
+* 12,530.3476          Más de 2 decimales              12530.34 
+* 12 530.34            Espacios en importe             12530.34 
+* $-12530.34           Signo negativo y de moneda      12530.34
 
 
 **urlResponse**
